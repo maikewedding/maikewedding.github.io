@@ -152,7 +152,8 @@ body{font-family:"Jost",sans-serif;background:var(--cream);color:var(--text-dark
 /* ITINERARY */
 .tl{position:relative;padding-left:3rem;max-width:680px;margin:0 auto}
 .tl::before{content:"";position:absolute;left:.9rem;top:0;bottom:0;width:1px;background:var(--olive-pale)}
-.tl-item{position:relative;margin-bottom:2.5rem;padding-bottom:2.5rem;border-bottom:1px solid rgba(212,224,200,.35)}
+.tl-item{position:relative;margin-bottom:2.5rem;padding-bottom:2.5rem;border-bottom:1px solid rgba(212,224,200,.35);transition:opacity .3s,filter .3s}
+.tl-item.tl-past{opacity:.28;filter:blur(1.2px);pointer-events:none;user-select:none}
 .tl-item:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
 .tl-dot{position:absolute;left:-2.3rem;top:.4rem;width:10px;height:10px;border-radius:50%;background:var(--terracotta);border:2px solid var(--cream);box-shadow:0 0 0 2px var(--olive-pale)}
 .tl-time{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--terracotta);margin-bottom:.3rem}
@@ -588,16 +589,16 @@ body{font-family:"Jost",sans-serif;background:var(--cream);color:var(--text-dark
     <div class="si">
       <div class="sh"><p class="se">The Day</p><h2 class="st">Itinerary</h2><p class="ss">Saturday 15th May 2027, Ceremony guests by 11:30 am &middot; Farewell  at midnight</p><div class="orn"><span>&#9829;</span></div></div>
       <div class="tl">
-        <div class="tl-item"><div class="tl-dot"></div><p class="tl-time">By 11:30 am</p><h3 class="tl-event">Ceremony Guests Arrive</h3><p class="tl-desc">Please arrive by 11:30 am and wait outside to be ushered in by one of our team.</p><img src="invites/Couple_Rowing_Olive.png" class="tl-img" alt=""></div>
-        <div class="tl-item"><div class="tl-dot"></div><p class="tl-time">12:00 pm</p><h3 class="tl-event">Guests Seated</h3><p class="tl-desc">Everyone takes their seats ahead of the ceremony.</p><img src="invites/Groom_Waiting_Aisle_Olive.png" class="tl-img" alt=""></div>
-        <div class="tl-item"><div class="tl-dot"></div><p class="tl-time">12:30 pm &ndash; 1:15 pm</p><h3 class="tl-event">Ceremony</h3><p class="tl-desc">The bit we've all been waiting for, we do the thing!</p><img src="invites/Couple_Kissing_Olive.png" class="tl-img" alt=""></div>
-        <div class="tl-item"><div class="tl-dot"></div><p class="tl-time">1:15 pm</p><h3 class="tl-event">Photos, Celebrations &amp; the Fun Begins</h3><p class="tl-desc">Grab a drink, gather on the balcony for the big walkout moment, group photographs, and let the celebrations begin!</p><img src="invites/Photos_With_Family_Olive.png" class="tl-img" alt=""></div>
-        <div class="tl-item"><div class="tl-dot"></div><p class="tl-time">2:00 pm</p><h3 class="tl-event">Day Guests Arrive</h3><p class="tl-desc">The party grows! Welcome to the rest of our favourite people.</p><img src="invites/Hugging_Friends_Olive.png" class="tl-img" alt=""></div>
-        <div class="tl-item"><div class="tl-dot"></div><p class="tl-time">3:00 pm</p><h3 class="tl-event">Food Starts</h3><p class="tl-desc">Pizza, pizza, and more pizza (with Italian nibbles to keep things going).</p><img src="invites/Couple_Pizza_Olive.png" class="tl-img" alt=""></div>
-        <div class="tl-item"><div class="tl-dot"></div><p class="tl-time">5:30 pm</p><h3 class="tl-event">Speeches</h3><p class="tl-desc">Raise a glass, time to embarrass us (lovingly, of course).</p><img src="invites/Speeches_Olive.png" class="tl-img" alt=""></div>
-        <div class="tl-item"><div class="tl-dot"></div><p class="tl-time">7:00 pm</p><h3 class="tl-event">Evening Guests Arrive</h3><p class="tl-desc">More people, more fun. The evening crew has arrived, let's go.</p><img src="invites/Dancers_Cheers_Olive.png" class="tl-img" alt=""></div>
-        <div class="tl-item"><div class="tl-dot"></div><p class="tl-time">7:30 pm</p><h3 class="tl-event">Evening Platters</h3><p class="tl-desc">Fuel up, there's a lot of dancing ahead.</p><img src="invites/Eating_Cake_Olive.png" class="tl-img" alt=""></div>
-        <div class="tl-item"><div class="tl-dot"></div><p class="tl-time">12:00 am</p><h3 class="tl-event">Farewell </h3><p class="tl-desc">All good things must end, but what a night. Thank you for being part of it. We love you all.</p><img src="invites/Just_Married_Car_Olive.png" class="tl-img" alt=""></div>
+        <div class="tl-item" data-from="ceremony"><div class="tl-dot"></div><p class="tl-time">By 11:30 am</p><h3 class="tl-event">Ceremony Guests Arrive</h3><p class="tl-desc">Please arrive by 11:30 am and wait outside to be ushered in by one of our team.</p><img src="invites/Couple_Rowing_Olive.png" class="tl-img" alt=""></div>
+        <div class="tl-item" data-from="ceremony"><div class="tl-dot"></div><p class="tl-time">12:00 pm</p><h3 class="tl-event">Guests Seated</h3><p class="tl-desc">Everyone takes their seats ahead of the ceremony.</p><img src="invites/Groom_Waiting_Aisle_Olive.png" class="tl-img" alt=""></div>
+        <div class="tl-item" data-from="ceremony"><div class="tl-dot"></div><p class="tl-time">12:30 pm &ndash; 1:15 pm</p><h3 class="tl-event">Ceremony</h3><p class="tl-desc">The bit we've all been waiting for, we do the thing!</p><img src="invites/Couple_Kissing_Olive.png" class="tl-img" alt=""></div>
+        <div class="tl-item" data-from="ceremony"><div class="tl-dot"></div><p class="tl-time">1:15 pm</p><h3 class="tl-event">Photos, Celebrations &amp; the Fun Begins</h3><p class="tl-desc">Grab a drink, gather on the balcony for the big walkout moment, group photographs, and let the celebrations begin!</p><img src="invites/Photos_With_Family_Olive.png" class="tl-img" alt=""></div>
+        <div class="tl-item" data-from="day"><div class="tl-dot"></div><p class="tl-time">2:00 pm</p><h3 class="tl-event">Day Guests Arrive</h3><p class="tl-desc">The party grows! Welcome to the rest of our favourite people.</p><img src="invites/Hugging_Friends_Olive.png" class="tl-img" alt=""></div>
+        <div class="tl-item" data-from="day"><div class="tl-dot"></div><p class="tl-time">3:00 pm</p><h3 class="tl-event">Food Starts</h3><p class="tl-desc">Pizza, pizza, and more pizza (with Italian nibbles to keep things going).</p><img src="invites/Couple_Pizza_Olive.png" class="tl-img" alt=""></div>
+        <div class="tl-item" data-from="day"><div class="tl-dot"></div><p class="tl-time">5:30 pm</p><h3 class="tl-event">Speeches</h3><p class="tl-desc">Raise a glass, time to embarrass us (lovingly, of course).</p><img src="invites/Speeches_Olive.png" class="tl-img" alt=""></div>
+        <div class="tl-item" data-from="evening"><div class="tl-dot"></div><p class="tl-time">7:00 pm</p><h3 class="tl-event">Evening Guests Arrive</h3><p class="tl-desc">More people, more fun. The evening crew has arrived, let's go.</p><img src="invites/Dancers_Cheers_Olive.png" class="tl-img" alt=""></div>
+        <div class="tl-item" data-from="evening"><div class="tl-dot"></div><p class="tl-time">7:30 pm</p><h3 class="tl-event">Evening Platters</h3><p class="tl-desc">Fuel up, there's a lot of dancing ahead.</p><img src="invites/Eating_Cake_Olive.png" class="tl-img" alt=""></div>
+        <div class="tl-item" data-from="evening"><div class="tl-dot"></div><p class="tl-time">12:00 am</p><h3 class="tl-event">Farewell </h3><p class="tl-desc">All good things must end, but what a night. Thank you for being part of it. We love you all.</p><img src="invites/Just_Married_Car_Olive.png" class="tl-img" alt=""></div>
       </div>
     </div>
   </div>
@@ -1372,6 +1373,15 @@ function applyPersonalisation(guest){
     renderRegistry();
   }
   onFirebaseReady(()=>{loadGuestProfile(guest);initGalleryListener();});
+  applyTimelineFilter(guest.type);
+}
+function applyTimelineFilter(type){
+  const order={ceremony:0,day:1,evening:2};
+  const guestLevel=order[type]??0;
+  document.querySelectorAll('.tl-item[data-from]').forEach(el=>{
+    const itemLevel=order[el.dataset.from]??0;
+    el.classList.toggle('tl-past',itemLevel>guestLevel);
+  });
 }
 
 function updateActivity(){
@@ -1406,6 +1416,7 @@ function switchGuest(){
   document.getElementById('welcomeInput').value='';document.getElementById('welcomeError').textContent='';
   const screen=document.getElementById('welcomeScreen');screen.style.display='flex';screen.classList.remove('hiding');
   document.getElementById('profileBtn').classList.remove('visible');document.getElementById('profileDd').classList.remove('open');document.getElementById('profileActivity').innerHTML='';
+  document.querySelectorAll('.tl-item[data-from]').forEach(el=>el.classList.remove('tl-past'));
   const ey2=document.getElementById('heroEyebrow');ey2.textContent="You're invited";ey2.classList.remove('personalised');document.getElementById('heroWelcome').style.display='none';document.getElementById('heroInviteTime').style.display='none';
   document.getElementById('inviteGuestName').textContent='';document.getElementById('inviteTimeNote').textContent='';document.getElementById('inviteTypeBanner').style.display='none';
   document.getElementById('rsvpInviteNote').style.display='none';document.getElementById('rsvpName').value='';
