@@ -1380,7 +1380,7 @@ function applyTimelineFilter(type){
   const guestLevel=order[type]??0;
   document.querySelectorAll('.tl-item[data-from]').forEach(el=>{
     const itemLevel=order[el.dataset.from]??0;
-    el.classList.toggle('tl-past',itemLevel>guestLevel);
+    el.classList.toggle('tl-past',itemLevel<guestLevel);
   });
 }
 
