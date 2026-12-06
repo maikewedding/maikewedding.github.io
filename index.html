@@ -564,7 +564,12 @@ body{font-family:"Jost",sans-serif;background:var(--cream);color:var(--text-dark
         <p class="hero-date">15<sup>th</sup> May 2027</p>
         <p class="hero-venue">Thames Rowing Club &middot; Putney, London</p>
         <div id="heroWelcome" style="margin-top:1.2rem;font-family:'Dancing Script',cursive;font-size:clamp(2rem,5.5vw,3rem);color:rgba(245,240,232,.97);display:none;text-shadow:0 2px 12px rgba(0,0,0,.4);line-height:1.2;"></div>
-        <div id="heroInviteTime" style="margin-top:.75rem;display:none;"><span style="font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;padding:.55rem 1.4rem;display:inline-block;background:rgba(245,240,232,.15);border:1px solid rgba(245,240,232,.5);color:var(--cream);border-radius:2px;font-weight:500;"></span></div>
+        <div id="heroInviteTime" style="margin-top:1rem;display:none;">
+          <div id="heroArrivalBanner" style="padding:.85rem 1.5rem;text-align:center;border-radius:3px;">
+            <p id="heroArrivalLabel" style="font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;margin-bottom:.3rem;opacity:.8;"></p>
+            <p id="heroArrivalTime" style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:600;line-height:1.1;"></p>
+          </div>
+        </div>
         <div class="cd" id="countdown">
           <div class="cd-item"><span class="cd-num" id="cd-days">&mdash;</span><span class="cd-lbl">Days</span></div>
           <div class="cd-item"><span class="cd-num" id="cd-hours">&mdash;</span><span class="cd-lbl">Hours</span></div>
@@ -633,7 +638,11 @@ body{font-family:"Jost",sans-serif;background:var(--cream);color:var(--text-dark
       <div class="inv-div"><span class="inv-heart">&#9829;</span></div>
       <p class="inv-date">Saturday, 15<sup>th</sup> May 2027</p>
       <p class="inv-venue">Thames Rowing Club &middot; Putney &middot; London</p>
-      <p class="inv-time" id="inviteTimeNote"></p>
+      <div id="inviteTimeNote" style="display:none;margin-bottom:1.5rem;padding:1rem 1.25rem;border-radius:3px;text-align:center;">
+        <p id="inviteTimeLabel" style="font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;margin-bottom:.35rem;"></p>
+        <p id="inviteTimeBig" style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;margin-bottom:.5rem;line-height:1.1;"></p>
+        <p id="inviteTimeDetail" style="font-size:.8rem;line-height:1.65;"></p>
+      </div>
       <div class="inv-div"><span class="inv-heart">&#9829;</span></div>
       <span id="rsvp-btn-anchor" style="display:block;height:0;overflow:hidden;"></span>
       <button class="rsvp-btn" id="rsvpOpenBtn" onclick="document.getElementById('rsvpModal').classList.add('active')">RSVP Now</button>
@@ -991,7 +1000,7 @@ const GUESTS=[
   {name:'Lydia Wannell',type:'ceremony'},
   {name:'Rosie Hunt',type:'ceremony',plusOne:true},
   {name:'Verity Smith',type:'ceremony'},
-  {name:'Maddie Garrett',type:'ceremony'},
+  {name:'Maddie Garret',type:'ceremony'},
   {name:'Chris Singleton',type:'ceremony',plusOne:true},
   {name:'Emily Barret',type:'ceremony'},
   {name:'Harry Camsell-Graham',type:'ceremony'},
@@ -1132,9 +1141,9 @@ const GUESTS=[
   {name:'Adam Willingham',type:'evening',work:true},
 ];
 const INVITE_INFO={
-  ceremony:{label:'Ceremony Invitation',timeNote:'Arrive by 11:30 am - Please wait outside to be ushered in - Farewell  at midnight',heroPill:'Ceremony guest - Arrive by 11:30 am',pillClass:'ceremony',rsvpNote:"You're invited as a Ceremony guest - please arrive by 11:30 am.",rsvpColor:'rgba(155,58,40,.08)',rsvpBorder:'rgba(155,58,40,.25)',rsvpTextColor:'var(--terracotta)'},
-  day:{label:'Day Invitation',timeNote:'Arrive from 2:00 pm - Celebrations from afternoon into the evening - Farewell  at midnight',heroPill:'Day guest - Arrive from 2:00 pm',pillClass:'day',rsvpNote:"You're invited as a Day guest - joining us from 2:00 pm.",rsvpColor:'rgba(125,142,114,.08)',rsvpBorder:'rgba(125,142,114,.2)',rsvpTextColor:'var(--olive)'},
-  evening:{label:'Evening Invitation',timeNote:'Arrive from 7:00 pm - Evening reception, dancing & celebrations - Farewell  at midnight',heroPill:'Evening guest - Arrive from 7:00 pm',pillClass:'evening',rsvpNote:"You're invited as an Evening guest - joining us from 7:00 pm.",rsvpColor:'rgba(196,154,60,.1)',rsvpBorder:'rgba(196,154,60,.3)',rsvpTextColor:'#8A6A1A'},
+  ceremony:{label:'Ceremony Invitation',timeNote:'Please arrive by 11:30 am and wait outside — you will be ushered in. Carriages at midnight.',heroPill:'Ceremony guest — Arrive by 11:30 am',pillClass:'ceremony',arrivalLabel:'Your arrival time',arrivalTime:'By 11:30 am',arrivalBg:'rgba(155,58,40,.22)',arrivalColor:'var(--cream)',rsvpNote:"You're invited as a Ceremony guest — please arrive by 11:30 am.",rsvpColor:'rgba(155,58,40,.08)',rsvpBorder:'rgba(155,58,40,.25)',rsvpTextColor:'var(--terracotta)'},
+  day:{label:'Day Invitation',timeNote:'Your arrival time is 2:00 pm — please do not arrive before 2:00 pm as the ceremony will still be in progress. We cannot wait to see you from 2:00 pm onwards!',heroPill:'Day guest — Arrive from 2:00 pm',pillClass:'day',arrivalLabel:'Your arrival time',arrivalTime:'From 2:00 pm',arrivalBg:'rgba(125,142,114,.25)',arrivalColor:'var(--cream)',rsvpNote:"You're invited as a Day guest — please arrive from 2:00 pm (not before).",rsvpColor:'rgba(125,142,114,.08)',rsvpBorder:'rgba(125,142,114,.2)',rsvpTextColor:'var(--olive)'},
+  evening:{label:'Evening Invitation',timeNote:'Your arrival time is 7:00 pm — we look forward to welcoming you from 7:00 pm for the evening reception, dancing and celebrations. Carriages at midnight.',heroPill:'Evening guest — Arrive from 7:00 pm',pillClass:'evening',arrivalLabel:'Your arrival time',arrivalTime:'From 7:00 pm',arrivalBg:'rgba(196,154,60,.22)',arrivalColor:'var(--cream)',rsvpNote:"You're invited as an Evening guest — please arrive from 7:00 pm.",rsvpColor:'rgba(196,154,60,.1)',rsvpBorder:'rgba(196,154,60,.3)',rsvpTextColor:'#8A6A1A'},
 };
 const ADMINS=['Tommy','Maike'];
 let currentGuest=null;let sessionStart=null;
@@ -1351,9 +1360,14 @@ function applyPersonalisation(guest){
   const eyEl=document.getElementById('heroEyebrow');eyEl.innerHTML='Welcome, '+first+(currentGuest.plusOne?' + 1':'')+' &#127807;';eyEl.classList.add('personalised');
   const wEl=document.getElementById('heroWelcome');wEl.textContent="We're so glad you can join us.";wEl.style.display='block';
   const pWrap=document.getElementById('heroInviteTime');pWrap.style.display='block';
-  const pSpan=pWrap.querySelector('span');pSpan.textContent=info.heroPill;pSpan.className='inv-pill '+info.pillClass;pSpan.style.marginTop='0';
+  const banner=document.getElementById('heroArrivalBanner');banner.style.background=info.arrivalBg;banner.style.color=info.arrivalColor;banner.style.border='1px solid '+info.arrivalColor.replace('var(--cream)','rgba(245,240,232,.4)');
+  document.getElementById('heroArrivalLabel').textContent=info.arrivalLabel;
+  document.getElementById('heroArrivalTime').textContent=info.arrivalTime;
   document.getElementById('inviteGuestName').textContent=guest.name;
-  document.getElementById('inviteTimeNote').textContent=info.timeNote;
+  const tn=document.getElementById('inviteTimeNote');tn.style.display='block';tn.style.background=info.rsvpColor;tn.style.border='1px solid '+info.rsvpBorder;
+  document.getElementById('inviteTimeLabel').textContent='Your arrival time';document.getElementById('inviteTimeLabel').style.color=info.rsvpTextColor;
+  document.getElementById('inviteTimeBig').textContent=info.arrivalTime;document.getElementById('inviteTimeBig').style.color=info.rsvpTextColor;
+  document.getElementById('inviteTimeDetail').textContent=info.timeNote;document.getElementById('inviteTimeDetail').style.color='var(--text-muted)';
   const tb=document.getElementById('inviteTypeBanner');tb.textContent=info.label;tb.className='inv-pill '+info.pillClass;tb.style.display='block';
   const rn=document.getElementById('rsvpInviteNote');rn.textContent=info.rsvpNote;rn.style.display='block';
   rn.style.background=info.rsvpColor;rn.style.border='1px solid '+info.rsvpBorder;rn.style.color=info.rsvpTextColor;
@@ -1417,8 +1431,8 @@ function switchGuest(){
   const screen=document.getElementById('welcomeScreen');screen.style.display='flex';screen.classList.remove('hiding');
   document.getElementById('profileBtn').classList.remove('visible');document.getElementById('profileDd').classList.remove('open');document.getElementById('profileActivity').innerHTML='';
   document.querySelectorAll('.tl-item[data-from]').forEach(el=>el.classList.remove('tl-past'));
-  const ey2=document.getElementById('heroEyebrow');ey2.textContent="You're invited";ey2.classList.remove('personalised');document.getElementById('heroWelcome').style.display='none';document.getElementById('heroInviteTime').style.display='none';
-  document.getElementById('inviteGuestName').textContent='';document.getElementById('inviteTimeNote').textContent='';document.getElementById('inviteTypeBanner').style.display='none';
+  const ey2=document.getElementById('heroEyebrow');ey2.textContent="You're invited";ey2.classList.remove('personalised');document.getElementById('heroWelcome').style.display='none';document.getElementById('heroInviteTime').style.display='none';document.getElementById('heroArrivalBanner').style.background='';document.getElementById('heroArrivalTime').textContent='';document.getElementById('heroArrivalLabel').textContent='';
+  document.getElementById('inviteGuestName').textContent='';document.getElementById('inviteTimeNote').style.display='none';document.getElementById('inviteTypeBanner').style.display='none';
   document.getElementById('rsvpInviteNote').style.display='none';document.getElementById('rsvpName').value='';
   document.getElementById('wishlistEmoji').textContent='\uD83C\uDDE8\uD83C\uDDED';document.getElementById('wishlistTitle').textContent='Z\u00FCrich Wishlist';document.getElementById('wishlistDesc').textContent='We\u2019re setting up our first home together in Z\u00FCrich and have put together a wishlist of things we\u2019ll be buying for the apartment, from kitchen essentials to the cosy touches that\u2019ll make it feel like ours. Have a browse and pick anything you\u2019d like to put towards.';document.getElementById('giftsNoteExtra').style.display='';document.getElementById('registryTitle').textContent='Z\u00FCrich Wishlist';document.getElementById('registrySubtitle').textContent='A little peek at the things we\u2019ll be buying for our new home in Z\u00FCrich.';
   const advR=REGISTRY_ITEMS.find(r=>r.id==='adventures');if(advR){advR.name='Z\u00FCrich Adventures';advR.desc='Coffee and matcha crawls, a day at Lake Z\u00FCrich, a ski day in the Alps (we\u2019ll be an hour from the slopes), a special dinner out as a married couple. Tell us what you\u2019d like us to do and we\u2019ll send you a photo from it.';}
